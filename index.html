@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPS Systems – Solar Installation & Services</title>
+<link rel="icon" 
+    href="/gps_logo.jpg" 
+    type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #111;
+    max-width: 430px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  nav .logo { font-weight: 700; font-size: 15px; color: #111; }
+  nav .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+  nav .hamburger span { display: block; width: 22px; height: 2px; background: #111; border-radius: 2px; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 28px 20px 0;
+  }
+  .hero .tag {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 0.03em;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #111;
+    margin-bottom: 28px;
+  }
+  .hero h1 span { color: #00000080; }
+
+  /* stats row */
+  .stats {
+    display: flex;
+    gap: 0;
+    margin-bottom: 24px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+  }
+  .stat {
+    flex: 1;
+    padding: 14px 0;
+    border-right: 1px solid #eee;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: #888;
+    line-height: 1.3;
+  }
+
+  .btn-primary {
+    display: block;
+    width: 100%;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-bottom: 28px;
+    letter-spacing: 0.01em;
+  }
+
+  /* hero image */
+  .hero-img {
+    width: calc(100% + 40px);
+    margin-left: -20px;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #e94560 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-placeholder {
+    width: 100vw;
+    height: 220px;
+    /* background: linear-gradient(160deg, #0d1b2a 0%, #1b2838 50%, #2c3e50 100%); */
+    background-image: url('/hM.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .solar-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── SECTION: THE REALITY ── */
+  .section {
+    padding: 36px 20px;
+  }
+  .section-label {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section h2 {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #111;
+    margin-bottom: 24px;
+  }
+
+  .pain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .pain-list li {
+    font-size: 15px;
+    color: #333;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+  }
+
+  .smarter-tag {
+    display: inline-block;
+    background: #111;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  /* ── SECTION: GPS WAY ── */
+  .gps-way {
+    background: #111;
+    color: #fff;
+    padding: 36px 20px;
+  }
+  .gps-way .section-label { color: #888; }
+  .gps-way h2 { color: #fff; font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 32px; }
+
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid #222;
+    align-items: flex-start;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e63000;
+    min-width: 22px;
+    margin-top: 2px;
+    letter-spacing: 0.05em;
+  }
+  .step-content h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .step-content p {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.55;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { padding: 36px 20px; background: #fafafa; }
+  .testimonials .section-label { color: #888; }
+  .testimonials h2 { font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 24px; color: #111; }
+
+  .cards-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .cards-scroll::-webkit-scrollbar { display: none; }
+
+  .card {
+    min-width: 200px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    flex-shrink: 0;
+  }
+  .card-img-1 {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    /* background: linear-gradient(135deg, #2d5016, #4a7c28, #6aab3a); */
+    background-image: url('/fb1.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+  }
+  .card-img-2 {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    /* background: linear-gradient(135deg, #2d5016, #4a7c28, #6aab3a); */
+    background-image: url('/fb2.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+  }
+  /* .card-img-2 { background: linear-gradient(135deg, #1a3a5c, #2d6a9f, #4a90d9); } */
+  .card-body { padding: 12px; }
+  .card-tag { font-size: 10px; color: #888; margin-bottom: 6px; }
+  .card-bill {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .card-bill .old { color: #e63000; text-decoration: line-through; }
+  .card-bill .arrow { color: #888; margin: 0 4px; }
+  .card-bill .new { color: #22a05a; }
+  .card-name { font-size: 11px; color: #888; margin-bottom: 10px; }
+  .card-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: #111;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ── FAQ ── */
+  .faq { padding: 36px 20px; }
+  .faq .section-label { color: #888; }
+  .faq h2 { font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 24px; color: #111; }
+
+  .faq-item {
+    border-top: 1px solid #eee;
+    padding: 16px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .faq-item:last-child { border-bottom: 1px solid #eee; }
+  .faq-q {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111;
+    line-height: 1.4;
+    padding-right: 12px;
+  }
+  .faq-icon {
+    font-size: 20px;
+    color: #888;
+    font-weight: 300;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .faq-answer {
+    display: none;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+    padding: 0 0 16px 0;
+    border-top: none;
+  }
+  .faq-item.open + .faq-answer { display: block; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); color: #111; }
+
+  /* ── CTA ── */
+  .cta {
+    background: #111;
+    color: #fff;
+    padding: 40px 20px;
+  }
+  .cta .section-label { color: #888; }
+  .cta h2 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 28px;
+  }
+  .cta h2 span { color: #e63000; }
+
+  .cta-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    color: #111;
+    padding: 16px;
+    border-radius: 4px;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+  .cta-hours {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 28px 20px;
+    border-top: 1px solid #eee;
+    background: #fff;
+  }
+  .footer-logo { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .footer-tag { font-size: 11px; color: #888; margin-bottom: 16px; }
+  .footer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f5f5f5;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 16px;
+  }
+  .footer-badge .dot { width: 6px; height: 6px; background: #22a05a; border-radius: 50%; }
+  .footer-social {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 12px;
+  }
+  .footer-copy { font-size: 11px; color: #bbb; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">GPS Systems</div>
+  <div class="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="tag">Solar Installation · Services</p>
+  <h1>Say Goodbye to High Electricity Bills. <span>Cut your electricity bill by up to 90%. We handle everything.</span></h1>
+
+  <div class="stats">
+    <div class="stat" style="padding-left:0;">
+      <div class="stat-num">157<span style="color: #e63000;">+</span></div>
+      <div class="stat-label">Successful<br>Installations</div>
+    </div>
+    <div class="stat" style="padding-left:12px;">
+      <div class="stat-num">543 <span style="color: #e63000;">kWp</span></div>
+      <div class="stat-label">Total Installed<br>Capacity</div>
+    </div>
+    <div class="stat" style="padding-left:12px;">
+      <div class="stat-num">10<span style="color: #e63000;">YR</span></div>
+      <div class="stat-label">Warranty</div>
+    </div>
+  </div>
+
+  <a href="https://forms.gle/KjSQPJ5i41h715UU7" target="_blank"><button class="btn-primary">Book Free Site Visit</button></a>
+</section>
+
+<!-- HERO IMAGE -->
+<div class="hero-img-placeholder"></div>
+
+<!-- THE REALITY -->
+<section class="section">
+  <p class="section-label">The Reality</p>
+  <h2>Your Electricity bill went up again ?</h2>
+  <ul class="pain-list">
+    <li><span>⚡</span> Electricity Bills rise every year</li>
+    <li><span>📈</span> Zero control over costs</li>
+    <li><span>🔁</span> Money gone, nothing gained</li>
+  </ul>
+  <div class="smarter-tag">There's a smarter way.</div>
+</section>
+
+<!-- THE GPS WAY -->
+<section class="gps-way">
+  <p class="section-label">The GPS Systems way</p>
+  <h2>One call, we handle the rest — <span style="color: #888;">design, installation, approvals & subsidy.</span></h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h3>Free Site Visit</h3>
+        <p>We come to you. Understand your roof, your usage, your future needs. Zero cost.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h3>Custom System Design</h3>
+        <p>Shadow issues, coastal location, EV on the way? We design around your reality. Not a standard package.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h3>Installation in 1–2 Days</h3>
+        <p>3kW? One day. 5kW? Two days. Clean work. Zero disruption.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h3>Approvals, Net Metering & Subsidy</h3>
+        <p>All of it. Handled by us. You're live within 7 days of installation.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <h3>Monitor & Support Forever</h3>
+        <p>Watch your savings on your phone, from anywhere. And when you need us — we're one call away.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-label">From our Customers</p>
+  <h2>What made them say yes? Real people. Real installs. Real results.</h2>
+
+  <div class="cards-scroll">
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-img-1" style="display:flex; align-items:center; justify-content:center;">
+        <!-- <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="28" r="16" fill="#5a8a5a"/>
+          <ellipse cx="40" cy="65" rx="24" ry="18" fill="#5a8a5a"/>
+        </svg> -->
+
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Switched after getting his EV</p>
+        <p class="card-bill">EB Bill: <span class="old">₹7,800</span><span class="arrow">→</span><span class="new">₹818</span></p>
+        <p class="card-name">Jagan · Kilakarai</p>
+        <a href="https://www.instagram.com/reel/DWRCjv6Eq-E/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA==" target="_blank"
+        class="card-link" style="text-decoration: underline;">Watch his story →</a>
+      </div>
+    </div>
+    <!-- Card 2 -->
+     <div class="card">
+      <div class="card-img-2" style="display:flex; align-items:center; justify-content:center;">
+        <!-- <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="28" r="16" fill="#5a8a5a"/>
+          <ellipse cx="40" cy="65" rx="24" ry="18" fill="#5a8a5a"/>
+        </svg> -->
+
+      </div>
+      <div class="card-body">
+        <p class="card-tag">Switched to solar</p>
+        <p class="card-bill">EB Bill: <span class="old">₹6,200</span><span class="arrow">→</span><span class="new">₹640</span></p>
+        <p class="card-name">Anil · Karaikudi</p>
+        <a href="https://www.instagram.com/reel/DRMogjTkvOo/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank"
+        class="card-link" style="text-decoration: underline;">Watch his story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <p class="section-label">Before you decide</p>
+  <h2>Questions we get asked everyday.</h2>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <span class="faq-q">How much government subsidy do I actually get?</span>
+    <span class="faq-icon">+</span>
+  </div>
+  <div class="faq-answer">Under PM Surya Ghar Yojana, you can get up to ₹78,000 subsidy for a 3kW system. We handle the entire subsidy application for you.</div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <span class="faq-q">Do I need to pay the full amount upfront?</span>
+    <span class="faq-icon">+</span>
+  </div>
+  <div class="faq-answer">No. We work with multiple financing partners. EMI options start from ₹2,500/month. Zero down payment options are also available.</div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <span class="faq-q">How long before I get my money back?</span>
+    <span class="faq-icon">+</span>
+  </div>
+  <div class="faq-answer">Typically 3–4 years, depending on your usage. After that, it's pure savings for the remaining 21+ years of panel life.</div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <span class="faq-q">What if my roof has shadow issues?</span>
+    <span class="faq-icon">+</span>
+  </div>
+  <div class="faq-answer">Shadow analysis is part of our free site visit. We use micro-inverters or optimisers where needed to maximise output even on complex roofs.</div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <span class="faq-q">How do I monitor and maintain it?</span>
+    <span class="faq-icon">+</span>
+  </div>
+  <div class="faq-answer">You get a real-time monitoring app on your phone. For maintenance, we offer annual AMC plans — or just call us anytime.</div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <span class="faq-q">What about maintenance costs?</span>
+    <span class="faq-icon">+</span>
+  </div>
+  <div class="faq-answer">Solar panels are low maintenance. A basic annual cleaning and inverter check is all that's needed. Our AMC plans start from ₹1,500/year.</div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <p class="section-label">Take the First Step</p>
+  <h2>Let's talk. A quick <span>5-minute call</span> is all it takes to know if solar is right for you.</h2>
+
+  <a href="tel:+9159399989" style="text-decoration: none;"><div class="cta-phone">📞 &nbsp;91593 99989</div></a>
+  <p class="cta-hours">Monday – Saturday &nbsp;·&nbsp; 9am – 6pm</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GPS Systems</div>
+  <div class="footer-tag">Solar Installation · Services</div>
+  <div class="footer-badge">
+    <span class="dot"></span> MNRE Government Approved
+  </div>
+  <div class="footer-social">@gpssystems1</div>
+  <div class="footer-copy">© 2025 GPS Systems. All rights reserved.</div>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
